@@ -1,20 +1,45 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+
+import PeopleScreen from "./src/PeopleScreen";
+import FormPeopleScreen from "./src/FormPeopleScreen";
+import TrackerScreen from "./src/TrackerScreen";
+import FormTrackerScreen from "./src/FormTrackerScreen";
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
-}
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+  return (
+
+      <NavigationContainer>
+
+          <Stack.Navigator>
+
+              <Stack.Screen
+                  name="People"
+                  component={PeopleScreen}
+              />
+
+              <Stack.Screen
+                  name="FormPeople"
+                  component={FormPeopleScreen}
+              />
+
+              <Stack.Screen
+                  name="Tracker"
+                  component={TrackerScreen}
+              />
+
+              <Stack.Screen
+                  name="FormTracker"
+                  component={FormTrackerScreen}
+              />
+
+          </Stack.Navigator>
+
+      </NavigationContainer>
+
+  );
+
+}
